@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Lock, X } from 'lucide-react';
 import { formatPrice, calculateDiscount } from '../../lib/utils';
-import type { PublicPromoItem } from '../../lib/promo';
+import { HOLD_MINUTES, type PublicPromoItem } from '../../lib/promo';
+
+const HOLD_MESSAGE = `Someone is paying for this right now. Check back in ${HOLD_MINUTES} minutes.`;
 
 interface Props {
   token: string;
@@ -162,7 +164,7 @@ function PromoCard({ item, onClaim }: { item: PublicPromoItem; onClaim: () => vo
           {claimed
             ? 'This one found a home.'
             : reserved
-              ? 'Someone is paying now. It may come back.'
+              ? HOLD_MESSAGE
               : item.category}
         </p>
       </div>
@@ -290,7 +292,11 @@ function ClaimSheet({
 
         {(error || gone) && (
           <p role="alert" className="mt-3 text-sm text-red-500">
-            {gone ? 'Sorry, this item was just taken.' : error}
+            {gone
+              ? item.state === 'reserved'
+                ? HOLD_MESSAGE
+                : 'Sorry, this item was just taken.'
+              : error}
           </p>
         )}
 

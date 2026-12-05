@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
-import { eventPhase } from '../../../lib/promo';
+import { HOLD_MINUTES, eventPhase } from '../../../lib/promo';
 import { claimItem, getEventByToken, releaseClaim } from '../../../lib/promo-server';
 import { SquadAPI, getSquadSecretKey, isProductionHost } from '../../../lib/squad';
 
@@ -23,7 +23,7 @@ function json(body: unknown, status = 200): Response {
 
 const MESSAGES: Record<string, string> = {
   taken: 'Sorry, this item has just been claimed.',
-  held: 'Someone is paying for this item right now. Check back in a few minutes.',
+  held: `Someone is paying for this item right now. Check back in ${HOLD_MINUTES} minutes.`,
   limit: 'You already have an item on hold. Finish that payment first.',
   not_found: 'This item is no longer available.',
   error: 'Something went wrong. Please try again.',
