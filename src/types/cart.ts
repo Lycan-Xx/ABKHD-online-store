@@ -1,3 +1,5 @@
+import { getDeliveryFee } from '../lib/delivery';
+
 export interface CartItem {
   cartId: string;
   id: string | number;
@@ -20,7 +22,8 @@ export interface Cart {
 
 export type ShippingCity = 'Yola' | 'Jimeta';
 
+/** Mirrors DELIVERY_AREAS in lib/delivery, the single source of delivery fees. */
 export const SHIPPING_FEES: Record<ShippingCity, number> = {
-  Yola: 1000,
-  Jimeta: 2000,
+  Yola: getDeliveryFee('Yola'),
+  Jimeta: getDeliveryFee('Jimeta'),
 };

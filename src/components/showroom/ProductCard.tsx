@@ -103,7 +103,7 @@ export function ProductCard({ product }: { product: ShowroomProduct }) {
         </div>
         {deliveryShort && (
           <div className="mt-0.5 text-[11px] text-muted-foreground">
-            Delivery: {deliveryShort}
+            Delivery: <span className="font-semibold text-foreground">{deliveryShort}</span>
           </div>
         )}
       </a>

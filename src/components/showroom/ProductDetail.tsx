@@ -4,11 +4,16 @@ import { formatPrice, calculateDiscount, parseDescription } from '../../lib/util
 import type { ShowroomProduct } from '../../lib/showroom';
 import { addToCart, openCart } from '../../stores/cart';
 import { openAvailabilityWhatsApp } from '../../lib/whatsapp';
-import { getDeliveryLabel } from '../../lib/delivery';
+import {
+  getDeliveryLabel,
+  DELIVERY_CITIES_TEXT,
+  DELIVERY_FEES_TEXT,
+  DELIVERY_STATE,
+} from '../../lib/delivery';
 
 /** Store policy defaults (SPEC §6.5) - owner to confirm final wording. */
 const SHIPPING_TEXT =
-  'We deliver within Adamawa: ₦1,000 to Yola and ₦2,000 to Jimeta. Orders are confirmed and dispatched after payment verification, then we reach out on WhatsApp to arrange a delivery slot that suits you.';
+  `We deliver within ${DELIVERY_STATE} State only, currently to ${DELIVERY_CITIES_TEXT} at ${DELIVERY_FEES_TEXT}. Orders are confirmed and dispatched after payment verification, then we reach out on WhatsApp to arrange a delivery slot that suits you.`;
 const RETURNS_TEXT =
   'Every device is multi-point tested and its condition is disclosed upfront. If a device does not match what was described, contact us within 7 days of delivery and we will make it right. That is the whole policy.';
 
@@ -159,7 +164,7 @@ export function ProductDetail({ product }: Props) {
 
         {deliveryLabel && (
           <p className="mt-3 text-xs text-muted-foreground">
-            Estimated delivery: <span className="font-medium text-foreground">{deliveryLabel}</span>
+            Estimated delivery: <span className="font-semibold text-foreground">{deliveryLabel}</span>
           </p>
         )}
 

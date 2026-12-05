@@ -3,38 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Icon from '../components/showroom/Icon.astro';
+import { DELIVERY_AREAS, DELIVERY_STATE } from '../lib/delivery';
 ---
 
 <Layout title="Checkout | ABKHD Store">
   <Header slot="header" />
 
   <div class="co-root">
-
-    <!-- ── Mobile sticky progress header ── -->
-    <div class="co-mob-hdr" id="co-mob-hdr">
-      <div class="co-mob-hdr-inner">
-        <a href="/shop" class="co-mob-back">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-          Shop
-        </a>
-        <span class="co-mob-title">Checkout</span>
-        <div style="width:52px"></div>
-      </div>
-      <div class="co-mob-prog">
-        <div class="co-mob-prog-row">
-          <span class="co-mob-step-lbl" id="co-mob-step-lbl">Shipping Details</span>
-          <span class="co-mob-step-ct" id="co-mob-step-ct">1 / 3</span>
-        </div>
-        <div class="co-mob-track">
-          <div class="co-mob-fill" id="co-mob-fill" style="width:8%"></div>
-        </div>
-        <div class="co-mob-dots">
-          <div class="co-dot co-dot--active" data-step="1"></div>
-          <div class="co-dot" data-step="2"></div>
-          <div class="co-dot" data-step="3"></div>
-        </div>
-      </div>
-    </div>
 
     <!-- ── Empty state ── -->
     <div id="co-empty" class="co-empty co-hidden">
@@ -63,33 +38,6 @@ import Icon from '../components/showroom/Icon.astro';
             Continue Shopping
           </a>
           <h1 class="co-desk-title">Checkout</h1>
-        </div>
-
-        <!-- Step bar -->
-        <div class="co-steps">
-          <div class="co-step co-step--active" data-step="1">
-            <div class="co-step-circle">
-              <span class="co-step-num">1</span>
-              <svg class="co-step-check co-hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <span class="co-step-lbl">Details</span>
-          </div>
-          <div class="co-step-line" data-line="1"></div>
-          <div class="co-step" data-step="2">
-            <div class="co-step-circle">
-              <span class="co-step-num">2</span>
-              <svg class="co-step-check co-hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <span class="co-step-lbl">Payment</span>
-          </div>
-          <div class="co-step-line" data-line="2"></div>
-          <div class="co-step" data-step="3">
-            <div class="co-step-circle">
-              <span class="co-step-num">3</span>
-              <svg class="co-step-check co-hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <span class="co-step-lbl">Confirmed</span>
-          </div>
         </div>
 
         <!-- ── TAB 1: Details ── -->
@@ -128,8 +76,7 @@ import Icon from '../components/showroom/Icon.astro';
                 <div class="co-select-wrap">
                   <select class="co-select" id="co-city" name="city" required>
                     <option value="" disabled selected>Select city</option>
-                    <option value="Yola">Yola</option>
-                    <option value="Jimeta">Jimeta</option>
+                    {DELIVERY_AREAS.map((area) => <option value={area.city}>{area.city}</option>)}
                   </select>
                   <svg class="co-select-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
@@ -138,7 +85,7 @@ import Icon from '../components/showroom/Icon.astro';
                 <label class="co-label" for="co-state">State</label>
                 <div class="co-select-wrap">
                   <select class="co-select" id="co-state" name="state" disabled>
-                    <option value="Adamawa">Adamawa</option>
+                    <option value={DELIVERY_STATE}>{DELIVERY_STATE}</option>
                   </select>
                   <svg class="co-select-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
@@ -372,67 +319,6 @@ import Icon from '../components/showroom/Icon.astro';
   /* ── Utility ── */
   .co-root .co-hidden, .co-hidden { display: none !important; }
 
-  /* ═══ MOBILE HEADER ═══ */
-  .co-mob-hdr {
-    display: none;
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: color-mix(in srgb, var(--cob) 96%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--cobr);
-    padding-bottom: 12px;
-  }
-  .co-mob-hdr-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px 8px;
-  }
-  .co-mob-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--comf);
-    text-decoration: none;
-  }
-  .co-mob-title { font-size: 15px; font-weight: 700; color: var(--cof); }
-  .co-mob-prog { padding: 0 20px; }
-  .co-mob-prog-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 7px;
-  }
-  .co-mob-step-lbl { font-size: 12px; font-weight: 600; color: var(--cof); }
-  .co-mob-step-ct  { font-size: 11px; color: var(--comf); }
-  .co-mob-track {
-    height: 3px;
-    border-radius: 2px;
-    background: var(--cobr);
-    overflow: hidden;
-    margin-bottom: 7px;
-  }
-  .co-mob-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: var(--cop);
-    transition: width 0.4s ease;
-  }
-  .co-mob-dots { display: flex; gap: 5px; }
-  .co-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cobr);
-    transition: background 0.3s, width 0.3s;
-  }
-  .co-dot--active { background: var(--cop); width: 18px; border-radius: 3px; }
-  .co-dot--done   { background: var(--cop); }
-
   /* ═══ EMPTY STATE ═══ */
   .co-empty { text-align: center; padding: 90px 24px; }
   .co-empty-icon {
@@ -457,9 +343,6 @@ import Icon from '../components/showroom/Icon.astro';
   @media (max-width: 960px) {
     .co-layout { grid-template-columns: 1fr; padding-top: 18px; }
     .co-cart-pane { order: -1; }
-    .co-mob-hdr { display: block; }
-    .co-desk-bar { display: none; }
-    .co-root { padding-top: 0; }
   }
 
   /* ═══ WIZARD PANE ═══ */
@@ -469,6 +352,8 @@ import Icon from '../components/showroom/Icon.astro';
     border-radius: var(--co-rl);
     padding: 30px;
     box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+    /* keep scrollIntoView clear of the fixed navbar */
+    scroll-margin-top: 84px;
   }
   @media (max-width: 600px) { .co-wizard { padding: 18px 14px; } }
 
@@ -497,48 +382,6 @@ import Icon from '../components/showroom/Icon.astro';
   }
   .co-back-link:hover { border-color: var(--cop); color: var(--cof); }
   .co-desk-title { font-size: 21px; font-weight: 700; color: var(--cof); margin: 0; }
-
-  /* ═══ STEPS BAR ═══ */
-  .co-steps { display: flex; align-items: center; margin-bottom: 30px; }
-  .co-step  { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
-  .co-step-circle {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    border: 2px solid var(--cobr);
-    background: var(--cob);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700;
-    color: var(--comf);
-    transition: all 0.28s ease;
-  }
-  .co-step--active .co-step-circle {
-    border-color: var(--cop);
-    background: var(--cop);
-    color: var(--copf);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cop) 14%, transparent);
-  }
-  .co-step--done .co-step-circle {
-    border-color: var(--cop);
-    background: var(--cop);
-    color: var(--copf);
-  }
-  .co-step--done .co-step-num  { display: none; }
-  .co-step--done .co-step-check { display: block !important; }
-  .co-step-lbl {
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--comf);
-  }
-  .co-step--active .co-step-lbl { color: var(--cop); }
-  .co-step--done   .co-step-lbl { color: var(--cop); }
-  .co-step-line {
-    flex: 1; height: 2px;
-    background: var(--cobr);
-    margin: 0 6px 18px;
-    transition: background 0.35s ease;
-  }
-  .co-step-line--done { background: var(--cop); }
 
   /* ═══ PANELS ═══ */
   .co-panel { animation: co-up 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -883,6 +726,7 @@ import Icon from '../components/showroom/Icon.astro';
     color: var(--comf) !important;
     margin-top: 1px !important;
   }
+  .co-item-delivery { font-weight: 700; color: var(--cof); }
   .co-item-sub {
     font-size: 13px !important;
     font-weight: 700 !important;
@@ -1001,15 +845,13 @@ import Icon from '../components/showroom/Icon.astro';
      SCRIPT
 ═══════════════════════════════════════════════════════════════ -->
 <script>
-import { getDeliveryLabel } from '../lib/delivery';
+import { getDeliveryLabel, DELIVERY_AREAS } from '../lib/delivery';
 
 (async () => {
 
   /* ── Constants ── */
-  const SHIP: Record<string, number> = { Yola: 1000, Jimeta: 2000 };
+  const SHIP: Record<string, number> = Object.fromEntries(DELIVERY_AREAS.map((a) => [a.city, a.fee]));
   const WA = '2348085657927';
-  const STEP_LABELS   = ['Shipping Details', 'Choose Payment', 'Order Confirmed'];
-  const STEP_PROGRESS = ['8%', '50%', '100%'];
 
   /* Items snapshot of the just-paid order, for the success screen. */
   let successSnapshot: any[] | null = null;
@@ -1095,7 +937,7 @@ import { getDeliveryLabel } from '../lib/delivery';
         <div class="co-item-body">
           <div class="co-item-name" title="${item.name}">${item.name}</div>
           <div class="co-item-meta">${fmt(item.price)} each</div>
-          ${item.deliveryEstimate && getDeliveryLabel(item.deliveryEstimate) ? `<div class="co-item-meta">Delivery: ${getDeliveryLabel(item.deliveryEstimate)}</div>` : ''}
+          ${item.deliveryEstimate && getDeliveryLabel(item.deliveryEstimate) ? `<div class="co-item-meta">Delivery: <strong class="co-item-delivery">${getDeliveryLabel(item.deliveryEstimate)}</strong></div>` : ''}
           <div class="co-item-sub">${fmt(item.price * item.quantity)}</div>
           ${!successMode ? `
             <div class="co-qty">
@@ -1174,35 +1016,6 @@ import { getDeliveryLabel } from '../lib/delivery';
       const active = i + 1 === tab;
       el.classList.toggle('co-hidden', !active);
       el.classList.toggle('co-panel--active', active);
-    });
-
-    // Desktop step circles
-    document.querySelectorAll<HTMLElement>('.co-step').forEach(el => {
-      const n = parseInt(el.dataset.step || '0');
-      el.classList.remove('co-step--active', 'co-step--done');
-      if (n === tab) el.classList.add('co-step--active');
-      if (n < tab)   el.classList.add('co-step--done');
-    });
-
-    // Lines
-    document.querySelectorAll<HTMLElement>('.co-step-line').forEach(el => {
-      const n = parseInt(el.dataset.line || '0');
-      el.classList.toggle('co-step-line--done', n < tab);
-    });
-
-    // Mobile progress
-    const lbl  = $('co-mob-step-lbl');
-    const ct   = $('co-mob-step-ct');
-    const fill = $('co-mob-fill') as HTMLElement;
-    if (lbl)  lbl.textContent  = STEP_LABELS[tab - 1];
-    if (ct)   ct.textContent   = `${tab} / 3`;
-    if (fill) fill.style.width = STEP_PROGRESS[tab - 1];
-
-    document.querySelectorAll<HTMLElement>('.co-dot').forEach(el => {
-      const n = parseInt(el.dataset.step || '0');
-      el.classList.remove('co-dot--active', 'co-dot--done');
-      if (n === tab) el.classList.add('co-dot--active');
-      if (n < tab)   el.classList.add('co-dot--done');
     });
 
     if (window.innerWidth < 960) {
