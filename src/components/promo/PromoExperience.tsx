@@ -57,8 +57,7 @@ export function PromoExperience({ token, title, endsAt, initialItems }: Props) {
   // Close the sheet if the item is taken while the buyer is reading it.
   const liveSelected = selected ? items.find((i) => i.id === selected.id) : null;
 
-  const totalUnits = items.reduce((sum, i) => sum + i.stock, 0);
-  const remainingUnits = items.reduce((sum, i) => sum + i.remaining, 0);
+  const allClaimed = items.length > 0 && items.every((i) => i.state === 'claimed');
 
   return (
     <div>
@@ -67,14 +66,20 @@ export function PromoExperience({ token, title, endsAt, initialItems }: Props) {
           Limited drop · first come, first served
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          {items.length === 0
-            ? 'No items yet. Check back soon.'
-            : remainingUnits === 0
-              ? 'Everything has been claimed. Thank you!'
-              : `${remainingUnits} of ${totalUnits} still available`}
-          {endsAt ? ` · ends ${new Date(endsAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}` : ''}
-        </p>
+        {(() => {
+          // Deliberately no unit counts here: the drop works like a raffle.
+          const ends = endsAt
+            ? `Ends ${new Date(endsAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}`
+            : '';
+          const status =
+            items.length === 0
+              ? 'No items yet. Check back soon.'
+              : allClaimed
+                ? 'Everything has been claimed. Thank you!'
+                : '';
+          const line = [status, ends].filter(Boolean).join(' · ');
+          return line ? <p className="mt-3 text-sm text-muted-foreground">{line}</p> : null;
+        })()}
       </section>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,11 +165,6 @@ function PromoCard({ item, onClaim }: { item: PublicPromoItem; onClaim: () => vo
               ? 'Someone is paying now. It may come back.'
               : item.category}
         </p>
-        {!claimed && item.stock > 1 && (
-          <p className="mt-1 text-[11px] font-medium text-muted-foreground">
-            {item.remaining} left
-          </p>
-        )}
       </div>
 
       <div className="mt-4 px-1 pb-1">

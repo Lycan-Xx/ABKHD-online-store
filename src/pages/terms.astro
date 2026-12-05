@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import { DELIVERY_CITIES_TEXT, DELIVERY_FEES_TEXT, DELIVERY_STATE } from '../lib/delivery';
 
-const updated = '12 November 2026';
+const updated = '5 December 2026';
 
 const sections = [
   { id: 'agreement', label: 'Acceptance' },
@@ -115,8 +116,8 @@ const sections = [
       <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">Delivery</h2>
       <div class="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
         <p>
-          We deliver within Adamawa State. Delivery is ₦1,000 to Yola and ₦2,000 to Jimeta. The fee
-          is shown at checkout and is not refundable once a rider has been dispatched.
+          We deliver within {DELIVERY_STATE} State only, currently to {DELIVERY_CITIES_TEXT}. Delivery
+          is {DELIVERY_FEES_TEXT}. The fee is shown at checkout and is not refundable once a rider has been dispatched.
         </p>
         <ul class="list-disc space-y-2 pl-5">
           <li>After payment is confirmed, we contact you on WhatsApp to agree a delivery slot that suits you.</li>

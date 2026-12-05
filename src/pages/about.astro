@@ -6,6 +6,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Icon from '../components/showroom/Icon.astro';
+import { DELIVERY_CITIES_TEXT, DELIVERY_FEES_TEXT, DELIVERY_STATE } from '../lib/delivery';
 
 const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '2348085657927';
 
@@ -233,10 +234,10 @@ const team = [
     <div class="mt-24 grid gap-4 md:grid-cols-2">
       <section id="shipping" class="scroll-mt-32 rounded-2xl border border-border bg-card p-8">
         <p class="text-xs uppercase tracking-[0.2em] text-muted-foreground">Shipping</p>
-        <h2 class="mt-3 text-xl font-semibold tracking-tight">Delivery in Yola &amp; Jimeta</h2>
+        <h2 class="mt-3 text-xl font-semibold tracking-tight">Delivery in {DELIVERY_CITIES_TEXT}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
-          We deliver within Yola (₦1,000) and Jimeta (₦2,000). The delivery fee is shown at
-          checkout based on your address. Orders are confirmed on WhatsApp before dispatch, and we
+          We deliver within {DELIVERY_STATE} State, currently to {DELIVERY_CITIES_TEXT} at
+          {DELIVERY_FEES_TEXT}. The delivery fee is shown at checkout based on your address. Orders are confirmed on WhatsApp before dispatch, and we
           arrange a time that works for you.
         </p>
       </section>

@@ -1,6 +1,7 @@
 import type { Order } from '../types/order';
 import type { CartItem } from '../types/cart';
 import { isPromoRef } from './promo';
+import { getDeliveryFee } from './delivery';
 import type {
   PaymentConfirmationStatus,
   ReceiptBadgeStatus,
@@ -149,7 +150,7 @@ export function mapOrderToReceipt(
 
   const deliveryFee =
     options.deliveryFee ??
-    (promo ? 0 : order.city === 'Jimeta' ? 2000 : order.city ? 1000 : 0);
+    (promo ? 0 : getDeliveryFee(order.city));
 
   const totalAmount = subtotal + deliveryFee + vatAmount;
   const warranty = resolveWarranty(orderItems);

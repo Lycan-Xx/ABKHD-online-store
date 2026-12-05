@@ -61,22 +61,44 @@ export const POST: APIRoute = async ({ request, url }) => {
     const squad = new SquadAPI(secret, isProductionHost(url.hostname));
     const callbackUrl = `${url.origin}/p/${body.token}/thanks?reference=${claim.ref}`;
 
-    const payment = await squad.initiatePayment(
-      {
-        email: body.email,
-        amount: claim.amount,
-        customerName: body.name,
-        phone: body.phone,
-        address: body.address,
-        items: [{ id: claim.item.$id, name: claim.item.name, price: claim.amount, quantity: 1 }],
-        transactionRef: claim.ref,
-      },
-      callbackUrl
-    );
+    let payment: Awaited<ReturnType<SquadAPI['initiatePayment']>>;
+    try {
+      payment = await squad.initiatePayment(
+        {
+          email: body.email,
+          amount: claim.amount,
+          customerName: body.name,
+          phone: body.phone,
+          address: body.address,
+          items: [{ id: claim.item.$id, name: claim.item.name, price: claim.amount, quantity: 1 }],
+          transactionRef: claim.ref,
+        },
+        callbackUrl
+      );
+    } catch (error) {
+      // Network failure or a rejected input: give the item back rather than
+      // leaving it on hold for the full hold window.
+      payment = { success: false, message: String((error as Error)?.message ?? error) };
+    }
 
     if (!payment.success || !payment.data?.checkout_url) {
+      // Squad's reply is the only clue to why a payment was refused (its 200
+      // replies with status:false are not logged anywhere else).
+      console.error('Promo payment initiation failed:', {
+        ref: claim.ref,
+        itemId: claim.item.$id,
+        amount: claim.amount,
+        squad: payment.message,
+      });
       await releaseClaim(claim.claimId, claim.orderId);
-      return json({ error: 'Could not start the payment. Please try again.' }, 502);
+      return json(
+        {
+          error:
+            'The payment provider declined this request. Please check your email and phone number, or try again in a minute.',
+          code: 'payment_declined',
+        },
+        502
+      );
     }
 
     return json({ checkoutUrl: payment.data.checkout_url });

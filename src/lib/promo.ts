@@ -62,7 +62,11 @@ export interface PromoClaim {
 
 export type PromoItemState = 'available' | 'reserved' | 'claimed';
 
-/** What the public page is allowed to know about an item. */
+/**
+ * What the public page is allowed to know about an item. Unit counts are
+ * deliberately left out: the drop works like a raffle, so buyers should not
+ * be able to read how many units exist or remain, even from the API.
+ */
 export interface PublicPromoItem {
   id: string;
   name: string;
@@ -73,10 +77,6 @@ export interface PublicPromoItem {
   originalPrice: number;
   promoPrice: number;
   state: PromoItemState;
-  /** Total units offered (1 for legacy one-of-a-kind items). */
-  stock: number;
-  /** Units still available to buy. */
-  remaining: number;
 }
 
 export type EventPhase = 'upcoming' | 'live' | 'ended';
@@ -137,8 +137,6 @@ export function itemStateForStock(
 }
 
 export function toPublicItem(item: PromoItem, claims: PromoClaim[]): PublicPromoItem {
-  const stock = effectiveStock(item);
-  const { paid } = promoCounts(claims);
   return {
     id: item.$id,
     name: item.name,
@@ -149,8 +147,6 @@ export function toPublicItem(item: PromoItem, claims: PromoClaim[]): PublicPromo
     originalPrice: item.originalPrice,
     promoPrice: item.promoPrice,
     state: itemStateForStock(item, claims),
-    stock,
-    remaining: Math.max(0, stock - paid),
   };
 }
 
