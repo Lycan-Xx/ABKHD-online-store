@@ -11,7 +11,7 @@ export const PROMO_ITEMS_COLLECTION = 'promo_items';
 export const PROMO_CLAIMS_COLLECTION = 'promo_claims';
 
 /** How long a buyer holds an item while they are on the payment screen. */
-export const HOLD_MINUTES = 10;
+export const HOLD_MINUTES = 5;
 
 /** Promo payment references start with this so the webhook can route them. */
 export const PROMO_REF_PREFIX = 'ABKHD-PROMO-';
