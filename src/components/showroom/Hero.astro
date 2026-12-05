@@ -5,15 +5,13 @@
  * is hydrated for the hero. The search form is a real GET form that
  * lands on `/shop?q=…` (Phase 3 wires the query into the shop page).
  *
- * The backdrop is a 4-slide rotation of landscape device photography. Only the
+ * The backdrop rotates through real ABKHD order and delivery photos. Only the
  * first image is requested up front; the rest are fetched one slide ahead, so
  * the home page never pulls the whole set at once.
  *
- * Photo credits (Pexels License, free for commercial use):
- *   hero-01.jpg  Laptop, Smartphone and Smartwatch by Phuc Pham
- *   hero-02.jpg  Modern digital gadgets for travelling and shooting by Pok Rie
- *   hero-03.jpg  Smartphone, Camera and Sensors by Jakub Zerdzicki
- *   hero-04.jpg  Set of modern equipment for smartphone and camera by Chelsey Horne
+ * The photos are phone shots in mixed orientations, so each slide sets its own
+ * size and an object-position that keeps the parcel in frame. Customer names
+ * and phone numbers on the labels are blurred in the files themselves.
  */
 import Icon from './Icon.astro';
 
@@ -29,28 +27,27 @@ const {
   subtitle = 'A curated showroom of devices designed for calm, modern living.',
 } = Astro.props;
 
-const slides = [
-  {
-    src: '/assets/hero-01.webp',
-    srcset: '/assets/hero-01-sm.webp 900w, /assets/hero-01.webp 1600w',
-    alt: 'Smartwatch and smartphone beside a laptop on a desk',
-  },
-  {
-    src: '/assets/hero-02.webp',
-    srcset: '/assets/hero-02-sm.webp 900w, /assets/hero-02.webp 1600w',
-    alt: 'Smartphone with a camera gimbal and accessories laid out on a desk',
-  },
-  {
-    src: '/assets/hero-03.webp',
-    srcset: '/assets/hero-03-sm.webp 900w, /assets/hero-03.webp 1600w',
-    alt: 'Smartphone beside smart home devices on a studio backdrop',
-  },
-  {
-    src: '/assets/hero-04.webp',
-    srcset: '/assets/hero-04-sm.webp 900w, /assets/hero-04.webp 1600w',
-    alt: 'Phone, earbuds, charger and cables arranged on a dark desk',
-  },
-];
+// [file, width, height, focal point, alt]
+const slides = (
+  [
+    ['delivery-01', 810, 1080, '50% 52%', 'Wrapped order labelled for delivery to Bauchi'],
+    ['delivery-02', 540, 960, '50% 35%', 'Customer checking a laptop on delivery'],
+    ['delivery-03', 1080, 810, '50% 50%', 'Order sealed in fragile tape, ready for dispatch'],
+    ['delivery-04', 445, 948, '50% 40%', 'Boxed order being handed over at night'],
+    ['delivery-05', 809, 1080, '50% 48%', 'Wrapped order labelled for delivery in Yola'],
+    ['delivery-06', 768, 1024, '50% 55%', 'Order packed in protective air-cushion wrap'],
+    ['delivery-07', 810, 1080, '50% 50%', 'Taped cardboard parcel ready for a customer'],
+    ['delivery-08', 1080, 810, '50% 50%', 'Parcel sealed with fragile tape for delivery'],
+    ['delivery-09', 728, 1080, '50% 45%', 'Order being handed to a customer in Yola'],
+    ['delivery-10', 540, 960, '50% 45%', 'Freshly unboxed wireless earbuds'],
+  ] as const
+).map(([file, width, height, position, alt]) => ({
+  src: `/assets/hero/${file}.webp`,
+  width,
+  height,
+  position,
+  alt,
+}));
 
 const SLIDE_CLASS = 'hero-slide absolute inset-0 h-full w-full object-cover';
 ---
@@ -62,13 +59,11 @@ const SLIDE_CLASS = 'hero-slide absolute inset-0 h-full w-full object-cover';
         slides.map((slide, i) => (
           <img
             src={i === 0 ? slide.src : undefined}
-            srcset={i === 0 ? slide.srcset : undefined}
             data-src={i === 0 ? undefined : slide.src}
-            data-srcset={i === 0 ? undefined : slide.srcset}
-            sizes="(max-width: 640px) 100vw, 1200px"
             alt={slide.alt}
-            width={1600}
-            height={854}
+            width={slide.width}
+            height={slide.height}
+            style={`object-position: ${slide.position}`}
             class={`${SLIDE_CLASS} ${i === 0 ? 'is-active animate-hero-zoom' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : 'low'}
